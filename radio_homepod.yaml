@@ -1,0 +1,676 @@
+# Radio for HomePod – v1.0.0
+# Krever rest_command.nrk_radio_manifest for NRK.
+# En automasjon per mediespiller; én unik helper per kanal.
+blueprint:
+  name: Radio for HomePod – v1.0.0
+  description: >-
+    Spill 23 norske radiokanaler på en valgt HomePod eller kompatibel
+    media_player. Styr radio og kanalvalg med input_boolean i Home Assistant,
+    Apple Hjem eller Siri via HomeKit Bridge. NRK krever separat REST-konfigurasjon.
+    Bryterne viser ønsket radiostatus, ikke avspilling som startes utenfor blueprinten.
+  domain: automation
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    speaker:
+      name: Høyttaler
+      description: Velg én HomePod eller kompatibel mediespiller.
+      selector:
+        entity:
+          filter:
+            - domain: media_player
+    master_switch:
+      name: Hovedbryter for radio
+      description: Velg en egen Toggle-helper (input_boolean) for dette rommet.
+      selector:
+        entity:
+          filter:
+            - domain: input_boolean
+    default_station:
+      name: Standard radiokanal
+      description: Kanalen som startes når hovedbryteren slås på.
+      default: p1
+      selector:
+        select:
+          options:
+            - label: "NRK P1"
+              value: p1
+            - label: "NRK P1+"
+              value: p1plus
+            - label: "NRK P2"
+              value: p2
+            - label: "NRK P3"
+              value: p3
+            - label: "NRK P3 Musikk"
+              value: p3musikk
+            - label: "NRK mP3"
+              value: mp3
+            - label: "NRK Nyheter"
+              value: nyheter
+            - label: "NRK Jazz"
+              value: jazz
+            - label: "NRK Klassisk"
+              value: klassisk
+            - label: "NRK Sport"
+              value: sport
+            - label: "P4"
+              value: p4
+            - label: "P5"
+              value: p5
+            - label: "P6"
+              value: p6
+            - label: "P7"
+              value: p7
+            - label: "P8"
+              value: p8
+            - label: "P9"
+              value: p9
+            - label: "P10"
+              value: p10
+            - label: "P11"
+              value: p11
+            - label: "P12"
+              value: p12
+            - label: "Radio Norge"
+              value: radionorge
+            - label: "Radio Rock"
+              value: radiorock
+            - label: "Topp 40"
+              value: topp40
+            - label: "Vinyl"
+              value: vinyl
+    settings:
+      name: Avspilling
+      input:
+        p1_manifest_id:
+          name: NRK P1-distrikt
+          description: Manifest-ID for ditt P1-distrikt, for eksempel p1_trondelag. Endre kun til en gyldig NRK-ID.
+          default: p1_trondelag
+          selector:
+            text:
+        set_volume:
+          name: Bruk fast startvolum
+          description: Slå av for å beholde høyttalerens eksisterende volum.
+          default: true
+          selector:
+            boolean:
+        start_volume:
+          name: Startvolum
+          default: 30
+          selector:
+            number:
+              min: 0
+              max: 100
+              step: 5
+              mode: slider
+              unit_of_measurement: "%"
+    nrk_switches:
+      name: "NRK – kanalbrytere"
+      description: Velg maksimalt én unik Toggle-helper per kanal. La ubrukte felt stå tomme.
+      collapsed: true
+      input:
+        p1_switch:
+          name: "NRK P1"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        p1plus_switch:
+          name: "NRK P1+"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        p2_switch:
+          name: "NRK P2"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        p3_switch:
+          name: "NRK P3"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        p3musikk_switch:
+          name: "NRK P3 Musikk"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        mp3_switch:
+          name: "NRK mP3"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        nyheter_switch:
+          name: "NRK Nyheter"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        jazz_switch:
+          name: "NRK Jazz"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        klassisk_switch:
+          name: "NRK Klassisk"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        sport_switch:
+          name: "NRK Sport"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+    p4_switches:
+      name: "P4-gruppen – kanalbrytere"
+      description: Velg maksimalt én unik Toggle-helper per kanal. La ubrukte felt stå tomme.
+      collapsed: true
+      input:
+        p4_switch:
+          name: "P4"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        p5_switch:
+          name: "P5"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        p6_switch:
+          name: "P6"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        p7_switch:
+          name: "P7"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        p8_switch:
+          name: "P8"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        p9_switch:
+          name: "P9"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        p10_switch:
+          name: "P10"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        p11_switch:
+          name: "P11"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        p12_switch:
+          name: "P12"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+    bauer_switches:
+      name: "Andre radiokanaler – kanalbrytere"
+      description: Velg maksimalt én unik Toggle-helper per kanal. La ubrukte felt stå tomme.
+      collapsed: true
+      input:
+        radionorge_switch:
+          name: "Radio Norge"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        radiorock_switch:
+          name: "Radio Rock"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        topp40_switch:
+          name: "Topp 40"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+        vinyl_switch:
+          name: "Vinyl"
+          default: []
+          selector:
+            entity:
+              multiple: true
+              filter:
+                - domain: input_boolean
+
+mode: queued
+max: 50
+
+variables:
+  master: !input master_switch
+  player: !input speaker
+  default_station: !input default_station
+  p1_manifest: !input p1_manifest_id
+  apply_volume: !input set_volume
+  start_volume: !input start_volume
+  station_helpers:
+    p1: !input p1_switch
+    p1plus: !input p1plus_switch
+    p2: !input p2_switch
+    p3: !input p3_switch
+    p3musikk: !input p3musikk_switch
+    mp3: !input mp3_switch
+    nyheter: !input nyheter_switch
+    jazz: !input jazz_switch
+    klassisk: !input klassisk_switch
+    sport: !input sport_switch
+    p4: !input p4_switch
+    p5: !input p5_switch
+    p6: !input p6_switch
+    p7: !input p7_switch
+    p8: !input p8_switch
+    p9: !input p9_switch
+    p10: !input p10_switch
+    p11: !input p11_switch
+    p12: !input p12_switch
+    radionorge: !input radionorge_switch
+    radiorock: !input radiorock_switch
+    topp40: !input topp40_switch
+    vinyl: !input vinyl_switch
+  all_helpers: "{{ station_helpers.values() | sum(start=[]) | list }}"
+  nrk_channels:
+    p1: "{{ p1_manifest }}"
+    p1plus: p1pluss
+    p2: p2
+    p3: p3
+    p3musikk: p3musikk
+    mp3: mp3
+    nyheter: alltid_nyheter
+    jazz: jazz
+    klassisk: klassisk
+    sport: sport
+  direct_channels:
+    p4: "https://p4.p4groupaudio.com/P04_AH"
+    p5: "https://p5.p4groupaudio.com/P05_AH"
+    p6: "https://p6.p4groupaudio.com/P06_AH"
+    p7: "https://p7.p4groupaudio.com/P07_AH"
+    p8: "https://p8.p4groupaudio.com/P08_AH"
+    p9: "https://p9.p4groupaudio.com/P09_AH"
+    p10: "https://p10.p4groupaudio.com/P10_AH"
+    p11: "https://p11.p4groupaudio.com/P11_AH"
+    p12: "https://p12.p4groupaudio.com/P12_AH"
+    radionorge: "https://live-bauerno.sharp-stream.com/radionorge_no_mp3"
+    radiorock: "https://live-bauerno.sharp-stream.com/radiorock_no_mp3"
+    topp40: "https://live-bauerno.sharp-stream.com/top40_no_mp3"
+    vinyl: "https://live-bauerno.sharp-stream.com/vinyl_no_mp3"
+
+triggers:
+  - trigger: state
+    entity_id: !input master_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: master
+  - trigger: state
+    entity_id: !input p1_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: p1
+  - trigger: state
+    entity_id: !input p1plus_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: p1plus
+  - trigger: state
+    entity_id: !input p2_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: p2
+  - trigger: state
+    entity_id: !input p3_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: p3
+  - trigger: state
+    entity_id: !input p3musikk_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: p3musikk
+  - trigger: state
+    entity_id: !input mp3_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: mp3
+  - trigger: state
+    entity_id: !input nyheter_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: nyheter
+  - trigger: state
+    entity_id: !input jazz_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: jazz
+  - trigger: state
+    entity_id: !input klassisk_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: klassisk
+  - trigger: state
+    entity_id: !input sport_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: sport
+  - trigger: state
+    entity_id: !input p4_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: p4
+  - trigger: state
+    entity_id: !input p5_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: p5
+  - trigger: state
+    entity_id: !input p6_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: p6
+  - trigger: state
+    entity_id: !input p7_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: p7
+  - trigger: state
+    entity_id: !input p8_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: p8
+  - trigger: state
+    entity_id: !input p9_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: p9
+  - trigger: state
+    entity_id: !input p10_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: p10
+  - trigger: state
+    entity_id: !input p11_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: p11
+  - trigger: state
+    entity_id: !input p12_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: p12
+  - trigger: state
+    entity_id: !input radionorge_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: radionorge
+  - trigger: state
+    entity_id: !input radiorock_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: radiorock
+  - trigger: state
+    entity_id: !input topp40_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: topp40
+  - trigger: state
+    entity_id: !input vinyl_switch
+    from: ["off", "on"]
+    to: ["off", "on"]
+    id: vinyl
+
+actions:
+  # Manuell Run actions har ingen tilhørende bryterhendelse.
+  - condition: template
+    value_template: "{{ trigger is defined and trigger.platform == 'state' }}"
+
+  # Ikke la samme helper være både hovedbryter og kanalbryter, eller mappes
+  # til flere kanaler. Multiple brukes kun for å tillate tomme valg i UI.
+  - condition: template
+    value_template: >-
+      {{ master not in all_helpers
+         and all_helpers | count == all_helpers | unique | list | count
+         and station_helpers.values() | map('count') | max <= 1 }}
+
+  - variables:
+      changed: "{{ trigger.entity_id }}"
+      requested: "{{ trigger.to_state.state }}"
+      selected_station: "{{ default_station if trigger.id == 'master' else trigger.id }}"
+
+  # Ignorer hendelser som har blitt erstattet av et nyere brytervalg.
+  - condition: template
+    value_template: >-
+      {{ is_state(changed, requested)
+         and states[changed].last_changed == trigger.to_state.last_changed }}
+
+  - choose:
+      - alias: Hovedbryter av – stopp bare valgt høyttaler
+        conditions: "{{ changed == master and requested == 'off' }}"
+        sequence:
+          - variables:
+              helpers_to_clear: >-
+                {{ expand(all_helpers) | selectattr('state', 'eq', 'on')
+                   | selectattr('last_changed', 'le', trigger.to_state.last_changed)
+                   | map(attribute='entity_id') | list }}
+          - if: "{{ helpers_to_clear | count > 0 }}"
+            then:
+              - action: input_boolean.turn_off
+                target:
+                  entity_id: "{{ helpers_to_clear }}"
+          - action: media_player.media_stop
+            target:
+              entity_id: "{{ player }}"
+          - stop: Radio stoppet
+
+      - alias: Kanalbryter av – stopp hvis ingen annen kanal er valgt
+        conditions: "{{ changed != master and requested == 'off' }}"
+        sequence:
+          - if: >-
+              {{ is_state(master, 'on') and
+                 expand(all_helpers) | selectattr('state', 'eq', 'on') | list | count == 0 }}
+            then:
+              # Hovedbryterens egen hendelse håndterer stopp.
+              - action: input_boolean.turn_off
+                target:
+                  entity_id: "{{ master }}"
+          - stop: Kanalbryter behandlet
+
+      - alias: Hovedbryter på – velg standardkanalen
+        conditions: "{{ changed == master and requested == 'on' }}"
+        sequence:
+          # Når en kanal starter radioen, vil hovedbryteren også bli slått på.
+          # Allerede aktiv kanal betyr at vi ikke må starte standardkanalen på nytt.
+          - if: "{{ expand(all_helpers) | selectattr('state', 'eq', 'on') | list | count > 0 }}"
+            then:
+              - stop: En kanal er allerede valgt
+          - if: "{{ station_helpers[default_station] | count > 0 }}"
+            then:
+              - action: input_boolean.turn_on
+                target:
+                  entity_id: "{{ station_helpers[default_station] }}"
+              - stop: Standardkanalen startes via kanalbryteren
+          # Uten egen helper faller vi videre til direkte avspilling.
+
+  - condition: template
+    value_template: "{{ requested == 'on' }}"
+
+  # Nyeste kanalvalg vinner når flere brytere er slått på.
+  - condition: template
+    value_template: >-
+      {{ changed == master or
+         expand(all_helpers) | selectattr('state', 'eq', 'on')
+           | selectattr('last_changed', 'gt', trigger.to_state.last_changed)
+           | list | count == 0 }}
+
+  # Finn strøm-URL på samme måte som det opprinnelige Spill radio-scriptet.
+  - variables:
+      stream_url: ""
+
+  - choose:
+      - conditions: "{{ selected_station in nrk_channels }}"
+        sequence:
+          - action: rest_command.nrk_radio_manifest
+            data:
+              channel_id: "{{ nrk_channels[selected_station] }}"
+            response_variable: nrk_response
+            continue_on_error: true
+          - variables:
+              stream_url: >-
+                {% if nrk_response is defined and nrk_response is mapping
+                      and nrk_response.get('status') == 200
+                      and nrk_response.get('content') is mapping %}
+                  {% set playable = nrk_response['content'].get('playable') or {} %}
+                  {% set assets = playable.get('assets') or [] %}
+                  {{ assets[0].get('url', '') if assets | count > 0 else '' }}
+                {% else %}
+                  {{ '' }}
+                {% endif %}
+      - conditions: "{{ selected_station in direct_channels }}"
+        sequence:
+          - variables:
+              stream_url: "{{ direct_channels[selected_station] }}"
+
+  - if: "{{ not (stream_url | default('', true) | trim | length > 0) }}"
+    then:
+      # Behold en eventuell tidligere aktiv kanal ved feil.
+      - if: "{{ is_state(changed, 'on') }}"
+        then:
+          - action: input_boolean.turn_off
+            target:
+              entity_id: "{{ changed }}"
+      - stop: Fant ingen gyldig radio-URL. Sjekk NRK REST-konfigurasjon og kanal-ID.
+        error: true
+
+  # En av-kommando eller et nyere kanalvalg kan ha kommet mens NRK svarte.
+  - condition: template
+    value_template: >-
+      {{ is_state(changed, 'on')
+         and not (is_state(master, 'off') and
+                  states[master].last_changed > trigger.to_state.last_changed)
+         and (changed == master or
+              expand(all_helpers) | selectattr('state', 'eq', 'on')
+                | selectattr('last_changed', 'gt', trigger.to_state.last_changed)
+                | list | count == 0) }}
+
+  - if: "{{ apply_volume }}"
+    then:
+      - action: media_player.volume_set
+        target:
+          entity_id: "{{ player }}"
+        data:
+          volume_level: "{{ (start_volume | float(30)) / 100 }}"
+        continue_on_error: true
+
+  - action: media_player.play_media
+    target:
+      entity_id: "{{ player }}"
+    data:
+      media_content_id: "{{ stream_url | trim }}"
+      media_content_type: music
+
+  # Synkroniser etter avspillingskommandoen, uten å lese kortvarig idle-status.
+  - if: "{{ not is_state(changed, 'on') }}"
+    then:
+      - if: "{{ expand(all_helpers) | selectattr('state', 'eq', 'on') | list | count == 0 }}"
+        then:
+          - if: "{{ is_state(master, 'on') }}"
+            then:
+              - action: input_boolean.turn_off
+                target:
+                  entity_id: "{{ master }}"
+            else:
+              - action: media_player.media_stop
+                target:
+                  entity_id: "{{ player }}"
+      - stop: Valget ble slått av mens avspillingen startet
+
+  - if: "{{ changed != master and is_state(master, 'off') and states[master].last_changed > trigger.to_state.last_changed }}"
+    then:
+      - stop: Hovedbryteren ble slått av under oppstart
+
+  - variables:
+      other_helpers: >-
+        {{ expand(all_helpers) | selectattr('state', 'eq', 'on')
+           | rejectattr('entity_id', 'eq', changed)
+           | selectattr('last_changed', 'le', trigger.to_state.last_changed)
+           | map(attribute='entity_id') | list }}
+
+  - if: "{{ other_helpers | count > 0 }}"
+    then:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: "{{ other_helpers }}"
+
+  - if: "{{ is_state(master, 'off') }}"
+    then:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: "{{ master }}"
