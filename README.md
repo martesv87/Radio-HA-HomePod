@@ -51,16 +51,16 @@ I Home Assistant:
 3. Opprett én hovedbryter og én bryter per ønsket kanal for høyttaleren.
 4. Har du eksisterende helpers, gjenbruk dem.
 
-Eksempel for kjøkkenet:
+Eksempel for rom 1:
 
 | Navn i HA | Entity ID (eksempel) | Navn i Apple Hjem |
 |---|---|---|
-| Radio Kjøkken | `input_boolean.radio_kjokken` | Radio |
-| P1 Kjøkken | `input_boolean.p1_kjokken` | P1 |
-| P1+ Kjøkken | `input_boolean.p1plus_kjokken` | P1 Pluss |
-| P4 Kjøkken | `input_boolean.p4_kjokken` | P4 |
-| P7 Kjøkken | `input_boolean.p7_kjokken` | P7 |
-| Radio Rock Kjøkken | `input_boolean.radiorock_kjokken` | Radio Rock |
+| Radio Rom 1 | `input_boolean.radio_rom1` | Radio |
+| P1 Rom 1 | `input_boolean.p1_rom1` | P1 |
+| P1+ Rom 1 | `input_boolean.p1plus_rom1` | P1 Pluss |
+| P4 Rom 1 | `input_boolean.p4_rom1` | P4 |
+| P7 Rom 1 | `input_boolean.p7_rom1` | P7 |
+| Radio Rock Rom 1 | `input_boolean.radiorock_rom1` | Radio Rock |
 
 Opprett bare bryterne du trenger. Egen hovedbryter og egne kanalbrytere kreves for hver høyttaler. Ikke bruk samme helper i flere kanalvalg eller flere automasjoner.
 
@@ -82,27 +82,27 @@ Bruk knappen øverst i denne filen, eller gå til **Settings > Automations & sce
 
 | Felt | Eksempel |
 |---|---|
-| Høyttaler | `media_player.hpkjokken_2` |
-| Hovedbryter for radio | `input_boolean.radio_kjokken` |
+| Høyttaler | `media_player.homepod_rom1` |
+| Hovedbryter for radio | `input_boolean.radio_rom1` |
 | Standard radiokanal | NRK P1 |
 | NRK P1-distrikt | `p1_trondelag` |
 | Bruk fast startvolum | På |
 | Startvolum | 30 % |
-| NRK P1 | `input_boolean.p1_kjokken` |
-| NRK P1+ | `input_boolean.p1plus_kjokken` |
-| P4 | `input_boolean.p4_kjokken` |
-| P7 | `input_boolean.p7_kjokken` |
-| Radio Rock | `input_boolean.radiorock_kjokken` |
+| NRK P1 | `input_boolean.p1_rom1` |
+| NRK P1+ | `input_boolean.p1plus_rom1` |
+| P4 | `input_boolean.p4_rom1` |
+| P7 | `input_boolean.p7_rom1` |
+| Radio Rock | `input_boolean.radiorock_rom1` |
 
 Kanalgruppene kan utvides ved behov. Velg **maksimalt én** helper i hvert kanalfelt (velgeren tillater flere teknisk for å støtte tomme valg). La ubrukte felt stå tomme. Standardkanalen kan spilles også uten egen kanalbryter; det anbefales å knytte en bryter til standardkanalen for tydelig status.
 
 Bruk kun en gyldig NRK-manifest-ID for et annet P1-distrikt. Andre distrikts-ID-er er ikke verifisert i denne versjonen.
 
-Gi automasjonen et romspesifikt navn, for eksempel **Radio – Kjøkken**. Gjenta med andre mediespillere og egne helpers om ønskelig.
+Gi automasjonen et romspesifikt navn, for eksempel **Radio – Rom 1**. Gjenta med andre mediespillere og egne helpers om ønskelig.
 
 ### Overgang fra tidligere automasjoner
 
-Behold det eksisterende oppsettet som sikkerhetskopi. Før blueprinten tas i bruk på et rom, deaktiver gamle radioautomasjoner som reagerer på de samme helperne (for eksempel Radio Siri – Kjøkken og eventuell status-/stoppautomasjon). Sett bryterne til av og stopp radioen manuelt før du aktiverer den nye automasjonen. Da unngår du konkurrerende avspillingskommandoer. Ikke slett det felles Spill radio-scriptet hvis andre automasjoner fortsatt bruker det.
+Behold det eksisterende oppsettet som sikkerhetskopi. Før blueprinten tas i bruk på et rom, deaktiver gamle radioautomasjoner som reagerer på de samme helperne (for eksempel Radio Siri – Rom 1 og eventuell status-/stoppautomasjon). Sett bryterne til av og stopp radioen manuelt før du aktiverer den nye automasjonen. Da unngår du konkurrerende avspillingskommandoer. Ikke slett det felles Spill radio-scriptet hvis andre automasjoner fortsatt bruker det.
 
 ## 5. Apple Hjem og Siri
 
@@ -122,15 +122,15 @@ Du kan bruke samme korte kommando på hver HomePod, uten å si hvilket rom du er
 - Plasser hver HomePod og bryterne som er knyttet til den, i samme rom i Hjem-appen.
 - Bruk samme oppsett for hovedbryteren **Radio** og øvrige kanaler.
 
-Eksempel for P4 (entity-ID-ene for bad og soverom er eksempler):
+Eksempel for P4 (entity-ID-ene for rom 2 og rom 3 er eksempler):
 
 | Rom i Apple Hjem | Helper i Home Assistant | Navn i Apple Hjem |
 |---|---|---|
-| Kjøkken | `input_boolean.p4_kjokken` | P4 |
-| Bad | `input_boolean.p4_bad` | P4 |
-| Soverom | `input_boolean.p4_soverom` | P4 |
+| Rom 1 | `input_boolean.p4_rom1` | P4 |
+| Rom 2 | `input_boolean.p4_rom2` | P4 |
+| Rom 3 | `input_boolean.p4_rom3` | P4 |
 
-Si «Hei Siri, slå på P4» til HomePod-en på kjøkkenet for å starte P4 der. Si samme kommando til HomePod-en på soverommet for å starte P4 på soverommet. Siri bruker romtilknytningen i Apple Hjem; blueprinten styrer mediespilleren som er tilordnet helperen. Det kreves ikke noen egen Siri-kommando eller talegjenkjenning i blueprinten.
+Si «Hei Siri, slå på P4» til HomePod-en i rom 1 for å starte P4 der. Si samme kommando til HomePod-en i rom 3 for å starte P4 i rom 3. Siri bruker romtilknytningen i Apple Hjem; blueprinten styrer mediespilleren som er tilordnet helperen. Det kreves ikke noen egen Siri-kommando eller talegjenkjenning i blueprinten.
 
 ### Kommandoer til HomePod-en du snakker med
 
@@ -152,9 +152,9 @@ For øvrige kanaler bruker du «Hei Siri, slå på [kanalnavn]», med navnet du 
 
 Hvis du ønsker å styre en annen HomePod, eller Siri velger feil rom, kan du spesifisere rommet:
 
-- «Hei Siri, slå på P4 på kjøkkenet.»
-- «Hei Siri, slå på P4 på soverommet.»
-- «Hei Siri, slå av Radio på badet.»
+- «Hei Siri, slå på P4 i rom 1.»
+- «Hei Siri, slå på P4 i rom 3.»
+- «Hei Siri, slå av Radio i rom 2.»
 
 Hvis flere HomePod-er har samme romtilknytning i Apple Hjem, kan det være nødvendig å bruke egne bryternavn for å skille dem. Test romstyringen etter oppsett.
 
@@ -169,7 +169,7 @@ Bruk eksisterende helper-ID-er eller erstatt dem med dine egne. Disse handlingen
 ```yaml
 action: input_boolean.turn_on
 target:
-  entity_id: input_boolean.radio_kjokken
+  entity_id: input_boolean.radio_rom1
 ```
 
 **Start P1 eller bytt til P1:**
@@ -177,7 +177,7 @@ target:
 ```yaml
 action: input_boolean.turn_on
 target:
-  entity_id: input_boolean.p1_kjokken
+  entity_id: input_boolean.p1_rom1
 ```
 
 **Bytt til P4:**
@@ -185,7 +185,7 @@ target:
 ```yaml
 action: input_boolean.turn_on
 target:
-  entity_id: input_boolean.p4_kjokken
+  entity_id: input_boolean.p4_rom1
 ```
 
 **Stopp radioen:**
@@ -193,7 +193,7 @@ target:
 ```yaml
 action: input_boolean.turn_off
 target:
-  entity_id: input_boolean.radio_kjokken
+  entity_id: input_boolean.radio_rom1
 ```
 
 **Stopp aktiv kanal:**
@@ -201,15 +201,15 @@ target:
 ```yaml
 action: input_boolean.turn_off
 target:
-  entity_id: input_boolean.p4_kjokken
+  entity_id: input_boolean.p4_rom1
 ```
 
-**Volum til 30 % på kjøkkenet:**
+**Volum til 30 % i rom 1:**
 
 ```yaml
 action: media_player.volume_set
 target:
-  entity_id: media_player.hpkjokken_2
+  entity_id: media_player.homepod_rom1
 data:
   volume_level: 0.30
 ```
@@ -219,7 +219,7 @@ Eksempel på direkte mediespillerstyring (omgår blueprintens bryterstyring):
 ```yaml
 action: media_player.media_stop
 target:
-  entity_id: media_player.hpkjokken_2
+  entity_id: media_player.homepod_rom1
 ```
 
 Bruk normalt hovedbryteren i stedet. Direkte start/stopp via andre integrasjoner, eller «Run actions» på automasjonen, synkroniserer ikke kanalbryterne. En helper som allerede er på, endrer ikke status ved ny turn_on; slå av og på ved behov for å starte på nytt.
@@ -268,8 +268,8 @@ Test først ett rom i Home Assistant, før du prøver Siri.
 | Start radio i et annet rom | Første rom påvirkes ikke. |
 | Behold eksisterende volum | Ikke send volumkommando. |
 | NRK og direktekanal | Test minst NRK P1 og P4 for å sjekke begge avspillingsmetoder. |
-| Si «Hei Siri, slå på P4» til HomePod på kjøkkenet | P4 starter på kjøkkenet uten at andre rom påvirkes. |
-| Si samme kommando til HomePod på soverommet | P4 starter på soverommet med soverommets egne helpers. |
+| Si «Hei Siri, slå på P4» til HomePod i rom 1 | P4 starter i rom 1 uten at andre rom påvirkes. |
+| Si samme kommando til HomePod i rom 3 | P4 starter i rom 3 med rom 3 sine egne helpers. |
 
 **Bryterstatus:** Blueprinten bruker ønsket radiostatus fra helperne, ikke HomePods kortvarige idle-/paused-status. Det er bevisst valgt for å unngå at HomeKit-bryteren slås av under oppstart. Det betyr at stopp fra HomePods egne avspillingskontroller, eksterne avspillingsfeil eller direkte bruk av andre scripts ikke nødvendigvis blir reflektert. Stopp via hovedbryteren. Etter en HA-omstart kan helperstatus gjenopprettes uten at radioen spiller; slå av og på for nytt valg.
 
