@@ -9,6 +9,7 @@ blueprint:
     Apple Hjem eller Siri via HomeKit Bridge. NRK krever separat REST-konfigurasjon.
     Bryterne viser ønsket radiostatus, ikke avspilling som startes utenfor blueprinten.
   domain: automation
+  source_url: https://github.com/martesv87/Radio-HA-HomePod/blob/main/radio_homepod.yaml
   homeassistant:
     min_version: "2024.10.0"
   input:

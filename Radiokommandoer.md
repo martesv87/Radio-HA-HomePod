@@ -13,15 +13,15 @@ Du kan bruke samme korte kommando på hver HomePod, uten å si hvilket rom du er
 - Plasser hver HomePod og bryterne som er knyttet til den, i samme rom i Hjem-appen.
 - Bruk samme oppsett for hovedbryteren **Radio** og øvrige kanaler.
 
-Eksempel for P4 (entity-ID-ene for bad og soverom er eksempler):
+Eksempel for P4 (entity-ID-ene for rom 2 og rom 3 er eksempler):
 
 | Rom i Apple Hjem | Helper i Home Assistant | Navn i Apple Hjem |
 |---|---|---|
-| Kjøkken | `input_boolean.p4_kjokken` | P4 |
-| Bad | `input_boolean.p4_bad` | P4 |
-| Soverom | `input_boolean.p4_soverom` | P4 |
+| Rom 1 | `input_boolean.p4_rom1` | P4 |
+| Rom 2 | `input_boolean.p4_rom2` | P4 |
+| Rom 3 | `input_boolean.p4_rom3` | P4 |
 
-Si «Hei Siri, slå på P4» til HomePod-en på kjøkkenet for å starte P4 der. Si samme kommando til HomePod-en på soverommet for å starte P4 på soverommet. Siri bruker romtilknytningen i Apple Hjem; blueprinten styrer mediespilleren som er tilordnet helperen. Det kreves ikke noen egen Siri-kommando eller talegjenkjenning i blueprinten.
+Si «Hei Siri, slå på P4» til HomePod-en i rom 1 for å starte P4 der. Si samme kommando til HomePod-en i rom 3 for å starte P4 i rom 3. Siri bruker romtilknytningen i Apple Hjem; blueprinten styrer mediespilleren som er tilordnet helperen. Det kreves ikke noen egen Siri-kommando eller talegjenkjenning i blueprinten.
 
 ### Kommandoer til HomePod-en du snakker med
 
@@ -43,9 +43,9 @@ For øvrige kanaler bruker du «Hei Siri, slå på [kanalnavn]», med navnet du 
 
 Hvis du ønsker å styre en annen HomePod, eller Siri velger feil rom, kan du spesifisere rommet:
 
-- «Hei Siri, slå på P4 på kjøkkenet.»
-- «Hei Siri, slå på P4 på soverommet.»
-- «Hei Siri, slå av Radio på badet.»
+- «Hei Siri, slå på P4 i rom 1.»
+- «Hei Siri, slå på P4 i rom 3.»
+- «Hei Siri, slå av Radio i rom 2.»
 
 Hvis flere HomePod-er har samme romtilknytning i Apple Hjem, kan det være nødvendig å bruke egne bryternavn for å skille dem. Test romstyringen etter oppsett.
 
@@ -60,7 +60,7 @@ Bruk eksisterende helper-ID-er eller erstatt dem med dine egne. Disse handlingen
 ```yaml
 action: input_boolean.turn_on
 target:
-  entity_id: input_boolean.radio_kjokken
+  entity_id: input_boolean.radio_rom1
 ```
 
 **Start P1 eller bytt til P1:**
@@ -68,7 +68,7 @@ target:
 ```yaml
 action: input_boolean.turn_on
 target:
-  entity_id: input_boolean.p1_kjokken
+  entity_id: input_boolean.p1_rom1
 ```
 
 **Bytt til P4:**
@@ -76,7 +76,7 @@ target:
 ```yaml
 action: input_boolean.turn_on
 target:
-  entity_id: input_boolean.p4_kjokken
+  entity_id: input_boolean.p4_rom1
 ```
 
 **Stopp radioen:**
@@ -84,7 +84,7 @@ target:
 ```yaml
 action: input_boolean.turn_off
 target:
-  entity_id: input_boolean.radio_kjokken
+  entity_id: input_boolean.radio_rom1
 ```
 
 **Stopp aktiv kanal:**
@@ -92,15 +92,15 @@ target:
 ```yaml
 action: input_boolean.turn_off
 target:
-  entity_id: input_boolean.p4_kjokken
+  entity_id: input_boolean.p4_rom1
 ```
 
-**Volum til 30 % på kjøkkenet:**
+**Volum til 30 % i rom 1:**
 
 ```yaml
 action: media_player.volume_set
 target:
-  entity_id: media_player.hpkjokken_2
+  entity_id: media_player.homepod_rom1
 data:
   volume_level: 0.30
 ```
@@ -110,7 +110,7 @@ Eksempel på direkte mediespillerstyring (omgår blueprintens bryterstyring):
 ```yaml
 action: media_player.media_stop
 target:
-  entity_id: media_player.hpkjokken_2
+  entity_id: media_player.homepod_rom1
 ```
 
 Bruk normalt hovedbryteren i stedet. Direkte start/stopp via andre integrasjoner, eller «Run actions» på automasjonen, synkroniserer ikke kanalbryterne. En helper som allerede er på, endrer ikke status ved ny turn_on; slå av og på ved behov for å starte på nytt.
@@ -122,4 +122,4 @@ Bruk normalt hovedbryteren i stedet. Direkte start/stopp via andre integrasjoner
 - [Home Assistant – Input boolean](https://www.home-assistant.io/integrations/input_boolean/)
 - [Home Assistant – Media player](https://www.home-assistant.io/integrations/media_player/)
 - Brukerens bekreftede kommandoer: «Hei Siri, slå på P4» og «Hei Siri, slå av radio» på valgt HomePod.
-- Opprinnelig YAML for Spill radio og Stopp avspilling (Marte).
+- Opprinnelig YAML for Spill radio og Stopp avspilling.
